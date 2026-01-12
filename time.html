@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue.js 実習 - リアルタイム時計</title>
+    <script src="https://unpkg.com/vue@3.0.0/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app">
+        <h1>現在時刻</h1>
+        <p style="font-size: 2em; color: blue;">{{ time }}</p>
+    </div>
+
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    // 最初に表示する時刻
+                    time: new Date().toLocaleTimeString()
+                }
+            },
+            // アプリが起動した時に実行される処理
+            mounted() {
+                // 1000ミリ秒（1秒）ごとに中の処理を繰り返す
+                setInterval(() => {
+                    // dataのtimeを現在の時刻に更新する
+                    this.time = new Date().toLocaleTimeString();
+                }, 1000);
+            }
+        });
+
+        app.mount('#app');
+    </script>
+</body>
+</html>

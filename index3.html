@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue.js 実習 - index3</title>
+    <script src="https://unpkg.com/vue@3.0.0/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app">
+        <h1>データの表示テスト</h1>
+        
+        <p>数値: {{ number }}</p>
+        
+        <p>名字: {{ user.lastName }}</p>
+        <p>名前: {{ user.firstName }}</p>
+        
+        <p>配列の1番目: {{ colors[1] }}</p>
+    </div>
+
+    <script>
+        // Vueアプリケーションの作成
+        const app = Vue.createApp({
+            data() {
+                return {
+                    // 資料 PAGE 31, 33 に基づくデータ定義
+                    number: 100,
+                    user: {
+                        firstName: '太郎',
+                        lastName: '大学'
+                    },
+                    colors: ['赤', '青', '黄']
+                }
+            }
+        });
+
+        // id="app" の要素にマウント（紐付け）
+        app.mount('#app');
+    </script>
+</body>
+</html>
