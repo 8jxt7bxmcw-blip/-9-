@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>v-if & v-for 実習</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <script src="https://unpkg.com/vue@3.0.0/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app" class="container mt-5">
+        <h1 class="bg-secondary text-white display-4 px-3">ユーザ一覧 (条件分岐)</h1>
+        
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>No.</th><th>Name</th><th>Mail</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="(item, index) in items">
+                    <td>{{ index }}</td>
+                    
+                    <td v-if="index % 2 == 0" class="text-primary">
+                        {{ item.name }}
+                    </td>
+                    <td v-else class="text-success">
+                        {{ item.name }}
+                    </td>
+
+                    <td>{{ item.mail }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+    const appdata = {
+        data() {
+            return {
+                items: [
+                    { name: 'Yasushi', mail: 'osonoi@cu' },
+                    { name: 'Koh', mail: 'kojima@cu' },
+                    { name: 'Alice', mail: 'alice@example.com' },
+                    { name: 'Bob', mail: 'bob@example.com' }
+                ]
+            }
+        }
+    }
+    Vue.createApp(appdata).mount('#app');
+    </script>
+</body>
+</html>
