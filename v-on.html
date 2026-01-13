@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>v-on 実習</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <script src="https://unpkg.com/vue@3.0.0/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app" class="container mt-5">
+        <h1 class="bg-warning text-dark display-4 px-3">イベント処理 (v-on)</h1>
+        
+        <div class="mt-4">
+            <button v-on:click="getDate" class="btn btn-primary btn-lg">
+                現在時刻を表示
+            </button>
+        </div>
+    </div>
+
+    <script>
+    const appdata = {
+        data() {
+            return {
+                // 今回は表示用データは使いませんが構造として残します
+            }
+        },
+        // ボタンが押された時の処理（メソッド）をここに書く
+        methods: {
+            getDate() {
+                const now = new Date();
+                alert("現在の時刻は " + now.toLocaleString() + " です");
+            }
+        }
+    }
+    Vue.createApp(appdata).mount('#app');
+    </script>
+</body>
+</html>
